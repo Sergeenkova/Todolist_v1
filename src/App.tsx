@@ -1,7 +1,7 @@
 import './App.css'
-import {useState} from 'react'
-import {v1} from 'uuid'
-import {TodolistItem} from './TodolistItem'
+import { useState } from 'react'
+import { v1 } from 'uuid'
+import { TodolistItem } from './TodolistItem'
 
 export type Task = {
   id: string
@@ -21,14 +21,14 @@ export const App = () => {
   ])
 
   const deleteTask = (taskId: string) => {
-    const filteredTasks = tasks.filter(task => {
+    const filteredTasks = tasks.filter((task) => {
       return task.id !== taskId
     })
     setTasks(filteredTasks)
   }
 
-  const changeTaskStatus = (taskId: Task["id"], isDone: Task["isDone"]) => {
-    const nextState: Task[] = tasks.map(t => t.id === taskId ? {...t, isDone} : t)
+  const changeTaskStatus = (taskId: Task['id'], isDone: Task['isDone']) => {
+    const nextState: Task[] = tasks.map((t) => (t.id === taskId ? { ...t, isDone } : t))
     setTasks(nextState)
   }
 
@@ -38,27 +38,29 @@ export const App = () => {
 
   let filteredTasks = tasks
   if (filter === 'active') {
-    filteredTasks = tasks.filter(task => !task.isDone)
+    filteredTasks = tasks.filter((task) => !task.isDone)
   }
   if (filter === 'completed') {
-    filteredTasks = tasks.filter(task => task.isDone)
+    filteredTasks = tasks.filter((task) => task.isDone)
   }
 
   const createTask = (title: string) => {
-    const newTask = {id: v1(), title, isDone: false}
+    const newTask = { id: v1(), title, isDone: false }
     const newTasks = [newTask, ...tasks]
     setTasks(newTasks)
   }
 
   return (
-      <div className="app">
-        <TodolistItem title="What to learn"
-                      filter={filter}
-                      tasks={filteredTasks}
-                      deleteTask={deleteTask}
-                      changeFilter={changeFilter}
-                      createTask={createTask}
-                      changeTaskStatus={changeTaskStatus}/>
-      </div>
+    <div className="app">
+      <TodolistItem
+        title="What to learn"
+        filter={filter}
+        tasks={filteredTasks}
+        deleteTask={deleteTask}
+        changeFilter={changeFilter}
+        createTask={createTask}
+        changeTaskStatus={changeTaskStatus}
+      />
+    </div>
   )
 }
