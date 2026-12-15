@@ -50,7 +50,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Build
-        run: pnpm build -- --base="${{ steps.pages.outputs.base_path }}/"
+        run: pnpm exec tsc -b && pnpm exec vite build --base="${{ steps.pages.outputs.base_path }}/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
