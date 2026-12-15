@@ -67,6 +67,10 @@ describe('todo list', () => {
     expect(within(taskItem).getByText('ReactJS')).toHaveClass('task-done')
   })
 
+  it('gives each task checkbox an accessible name', () => {
+    expect(screen.getByRole('checkbox', { name: 'ReactJS' })).toBeInTheDocument()
+  })
+
   it('deletes a task', async () => {
     const user = userEvent.setup()
     const taskItem = screen.getByText('JS').closest('li')
