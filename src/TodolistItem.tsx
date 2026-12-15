@@ -62,7 +62,7 @@ export const TodolistItem = ({
         {taskInputError && <div style={{ color: 'red' }}>enter valid title</div>}
       </div>
       {tasks.length === 0 ? (
-        <p>Тасок нет</p>
+        <p>Задач нет</p>
       ) : (
         <ul>
           {tasks.map((task) => {
