@@ -1,0 +1,31 @@
+.app {
+  padding: 30px;
+  display: flex;
+}
+
+.app > div {
+  margin-right: 50px;
+}
+
+
+.task {
+  font-weight: bold;
+}
+
+.task-done {
+  text-decoration: line-through;
+  font-style: italic;
+  opacity: 0.5;
+}
+
+.btn-filter-active {
+  background-color: rgb(13, 56, 56);
+  color: white;
+  border: 2px solid darkcyan;
+  border-radius: 5%;
+}
+
+.task-input-error {
+  border: 2px solid red;
+  outline: none;
+}
